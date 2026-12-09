@@ -40,11 +40,13 @@ document.getElementById('f').addEventListener('submit',async e=>{
   b.disabled=true;b.textContent='Verifica…';err.textContent='';
   try{
     const enc=new TextEncoder();
-    const base=await crypto.subtle.importKey('raw',enc.encode(document.getElementById('u').value.trim().toLowerCase()+'\\u0000'+document.getElementById('p').value),'PBKDF2',false,['deriveKey']);
+    const base=await crypto.subtle.importKey('raw',enc.encode(document.getElementById('u').value.trim().toLowerCase()+'\\u0000'+document.getElementById('p').value.trim()),'PBKDF2',false,['deriveKey']);
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(P.salt),iterations:P.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
     const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(P.iv)},key,d64(P.data)));
-    document.open();document.write(html);document.close();
-  }catch(x){err.textContent='Identificativo o password errati.';b.disabled=false;b.textContent='Entra'}
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    document.documentElement.replaceWith(document.adoptNode(doc.documentElement));
+    for(const o of document.querySelectorAll('script')){const n=document.createElement('script');for(const at of o.attributes)n.setAttribute(at.name,at.value);n.textContent=o.textContent;o.replaceWith(n)}
+  }catch(x){console.error(x);err.textContent=x&&x.name==='OperationError'?'Identificativo o password errati.':'Errore: '+(x&&x.message||x);b.disabled=false;b.textContent='Entra'}
 });
 </script></body></html>
 `);
