@@ -11,5 +11,10 @@ In modalità camminata, la barra semitrasparente **Visuale** regola il campo vis
 
 Due piccoli pulsanti circolari con un occhio, **Visuale** e **Mappa**, permettono di nascondere o mostrare separatamente la barra grandangolo e la minimappa. L'occhio barrato indica un elemento nascosto. Le scelte vengono mantenute passando da una modalità all'altra, senza cambiare il campo visivo; il comando della barra è disponibile solo in camminata.
 
+Per ottenere il sorgente in chiaro `casa3d.html` (escluso da git):
+`CASA_ID=... CASA_PASS=... node decrypt.mjs index.html casa3d.html`
+
 Per rigenerare la pagina cifrata da `casa3d.html`:
 `CASA_ID=... CASA_PASS=... node encrypt.mjs casa3d.html index.html`
+
+`INDICE.md` contiene la mappa del codice di `casa3d.html` per modificarlo rapidamente.
