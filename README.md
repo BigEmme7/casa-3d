@@ -3,6 +3,8 @@
 Modello 3D navigabile della casa (garage, zona giorno, zona notte). In vista dall'alto ogni zona si può nascondere o mostrare separatamente.
 L'accesso è protetto: `index.html` contiene il modello **cifrato** (AES-256-GCM, chiave derivata con PBKDF2 da identificativo e password) e si sblocca solo con le credenziali corrette.
 
+La zona giorno include una parete TV in gres con LED, pavimento in gres scuro a grandi lastre, rampe scala in finitura minerale (6 gradini in salita e 7 in discesa), controsoffitti LED in cucina e ingresso, un lampadario a sospensione in cucina e battiscopa illuminati fino a scale e corridoio.
+
 In modalità camminata, la barra semitrasparente **Visuale** regola il campo visivo (40–110°), da vicino a grandangolo, senza spostare la telecamera. Su desktop funziona anche la rotella del mouse (indietro per ampliare la vista). Su telefono il trascinamento resta dedicato alla direzione dello sguardo: il pinch non modifica più la visuale in camminata. Il campo visivo scelto viene mantenuto tornando dalla vista dall'alto, che conserva i suoi comandi di zoom.
 
 Due piccoli pulsanti circolari con un occhio, **Visuale** e **Mappa**, permettono di nascondere o mostrare separatamente la barra grandangolo e la minimappa. L'occhio barrato indica un elemento nascosto. Le scelte vengono mantenute passando da una modalità all'altra, senza cambiare il campo visivo; il comando della barra è disponibile solo in camminata.
