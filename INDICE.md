@@ -31,7 +31,7 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
 | API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEastGarden`, `buildDalmatian`, `buildDogBed`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEastGarden`, `buildDalmatian`, `buildDogBed`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -112,7 +112,8 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function buildDalmatian(` / `function buildDogBed(` | dalmata sdraiato sul divano (`dalmatianCoat`, mantello a macchie) e cuccia con ciotola davanti alla consolle TV |
 | `var sx=` | parete a listelli con anta animata tra ingresso e cucina |
 | `Ds=(` | parete in noce d'ingresso con specchio (riflesso CubeCamera) |
-| `Ar("night")` | **Zona notte**: camere, bagni, cabina armadio, studio, balcone; porte a tutta altezza con `{...zs(...),top:_e}` |
+| `Ar("night")` | **Zona notte**: camere, bagni, cabina armadio, studio, balcone; porte a tutta altezza con `{...zs(...),top:_e}`; il varco camera 2 / cabina armadio chiama `buildWardrobeMirror(...)` |
+| `function buildWardrobeMirror(` / `updateWardrobeMirror(` / `renderWardrobeMirror(` | porta scorrevole a specchio della cabina armadio: due ante in vetro specchiato a tutta altezza con binario a scomparsa nel soffitto, apertura automatica con collisione aggiornata, riflesso planare (camera specchiata + piano di clipping obliquo) renderizzato in `ju` prima di `nn.render` solo quando lo specchio è inquadrato |
 | `buildPerimeterWalls();` | fine geometria |
 
 ## Luci, logica e interfaccia
