@@ -31,7 +31,7 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
 | API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEastGarden`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEastGarden`, `buildDalmatian`, `buildDogBed`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -99,7 +99,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | Ancoraggio | Zona |
 |---|---|
 | `buildEastGarden();K_();` | giardino est (subito prima del flush `K_()`), poi rampa carrabile esterna verso il garage |
-| `var Nr=` → `Ar("garage")` | **Garage e taverna**: pavimenti, muri, scaffali, porta garage, tavernetta, lavanderia, dispensa, bagno ospiti |
+| `var Nr=` → `Ar("garage")` | **Garage e taverna**: pavimenti, muri, scaffali, porta garage, tavernetta, lavanderia, dispensa, bagno ospiti; il muro nord del garage è arretrato sotto il balcone nord a sbalzo (muro, pavimento, banco da lavoro, rivestimento `Gs(ji,...)` e pavimentazione del parcheggio `oc` vanno modificati insieme) |
 | `Ar("stairs")` | **Scale**: 6 gradini a sbalzo in salita (`stairGres`), 4 in discesa verso il garage, montanti, parapetto, `buildZenGarden()` |
 | `function buildZenGarden(` | giardino zen nel sottoscala, con bonsai |
 | `function buildFrontDoor(` / `function updateFrontDoor(` | portone a bilico con portale (chiamato subito dopo il muro d'ingresso), apertura animata e collisione aggiornata |
@@ -108,7 +108,8 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function addSkirting(` | battiscopa scuri con LED radente (chiamate subito dopo) |
 | `function addLedCove(` | controsoffitti LED cucina/ingresso |
 | `var pendantMetal` | lampadario a sospensione cucina (`kitchenPendantGlow`) |
-| `var tvGresMap` | parete TV in gres con LED, divano, tavolino, tavolo da pranzo |
+| `var tvGresMap` | parete TV in gres con LED, divano, tavolino, tavolo da pranzo; dopo i pouf `buildDalmatian(...)` e `buildDogBed(...)` |
+| `function buildDalmatian(` / `function buildDogBed(` | dalmata sdraiato sul divano (`dalmatianCoat`, mantello a macchie) e cuccia con ciotola davanti alla consolle TV |
 | `var sx=` | parete a listelli con anta animata tra ingresso e cucina |
 | `Ds=(` | parete in noce d'ingresso con specchio (riflesso CubeCamera) |
 | `Ar("night")` | **Zona notte**: camere, bagni, cabina armadio, studio, balcone; porte a tutta altezza con `{...zs(...),top:_e}` |

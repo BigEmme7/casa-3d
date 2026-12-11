@@ -7,6 +7,8 @@ La zona giorno include una parete TV in gres con LED, una rampa in salita di 6 g
 
 Il portone d'ingresso è una porta a bilico in noce con scanalature e maniglione in ottone, incorniciata da un portale antracite con LED: si apre da solo verso l'interno avvicinandosi in camminata. Nella zona notte tutte le porte (battenti, scorrevoli e portefinestre del balcone) arrivano a tutta altezza, fino al soffitto.
 
+Il balcone nord della zona notte, sopra i posti auto, è a sbalzo: sotto non c'è garage, il muro nord del garage è arretrato e la pavimentazione del parcheggio prosegue sotto il balcone. In soggiorno un dalmata è sdraiato sul divano e davanti alla consolle TV c'è la sua cuccia color cuoio con cuscino, osso e ciotola.
+
 Nel giardino a est, a destra del terrazzo, un sentiero di pietre porta a un salotto all'aperto su ghiaia con braciere in corten (fiamme animate, luce calda di notte) e tre poltrone in teak; completano l'area un acero giapponese rosso, un'aiuola di lavanda lungo il terrazzo, graminacee lungo la recinzione e paletti luminosi.
 
 In tutta la casa (zona giorno, zona notte, taverna e gradini delle scale) il pavimento è in gres scuro dai toni caldi in lastre di grande formato 160×320 cm, posato anche sui terrazzi; le pareti interne, compreso il lato interno dei muri perimetrali, hanno un intonaco spatolato color sabbia calda. La zona auto del garage mantiene il pavimento in cemento.
