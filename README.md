@@ -3,7 +3,11 @@
 Modello 3D navigabile della casa (garage, zona giorno, zona notte). In vista dall'alto ogni zona si può nascondere o mostrare separatamente.
 L'accesso è protetto: `index.html` contiene il modello **cifrato** (AES-256-GCM, chiave derivata con PBKDF2 da identificativo e password) e si sblocca solo con le credenziali corrette.
 
-La zona giorno include una parete TV in gres con LED, una rampa in salita di 6 gradini a sbalzo con un giardino zen illuminato nel sottoscala (i listelli si fermano sotto i gradini per lasciarlo a vista), una rampa di 4 gradini in discesa verso il garage con pianerottolo in piano davanti alle porte, controsoffitti LED in cucina e ingresso, un lampadario a sospensione in cucina e battiscopa scuri da 8 cm con striscia LED e luce calda radente lungo tutto il perimetro della zona giorno.
+La zona giorno include una parete TV in gres con LED, una rampa in salita di 6 gradini a sbalzo con un giardino zen illuminato nel sottoscala, completo di bonsai in vaso smaltato (i listelli si fermano sotto i gradini per lasciarlo a vista), una rampa di 4 gradini in discesa verso il garage con pianerottolo in piano davanti alle porte, controsoffitti LED in cucina e ingresso, un lampadario a sospensione in cucina e battiscopa scuri da 8 cm con striscia LED e luce calda radente lungo tutto il perimetro della zona giorno.
+
+Il portone d'ingresso è una porta a bilico in noce con scanalature e maniglione in ottone, incorniciata da un portale antracite con LED: si apre da solo verso l'interno avvicinandosi in camminata. Nella zona notte tutte le porte (battenti, scorrevoli e portefinestre del balcone) arrivano a tutta altezza, fino al soffitto.
+
+Nel giardino a est, a destra del terrazzo, un sentiero di pietre porta a un salotto all'aperto su ghiaia con braciere in corten (fiamme animate, luce calda di notte) e tre poltrone in teak; completano l'area un acero giapponese rosso, un'aiuola di lavanda lungo il terrazzo, graminacee lungo la recinzione e paletti luminosi.
 
 In tutta la casa (zona giorno, zona notte, taverna e gradini delle scale) il pavimento è in gres scuro dai toni caldi in lastre di grande formato 160×320 cm, posato anche sui terrazzi; le pareti interne, compreso il lato interno dei muri perimetrali, hanno un intonaco spatolato color sabbia calda. La zona auto del garage mantiene il pavimento in cemento.
 

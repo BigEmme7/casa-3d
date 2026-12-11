@@ -31,7 +31,7 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
 | API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEastGarden`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -63,7 +63,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `fe(x1,z1,x2,z2,y1=0,y2=1)` | solo collisione |
 | `Hs(x,z,gradi)` → gruppo con `.lb(x,y,z,w,h,d,mat)` | oggetto ruotato (sedie, sanitari) |
 | `ue(asse,at,da,a,spess,aperture=[],mat=S.wall,H)` | muro lungo `asse` ("x": muro lungo x a z=`at`) con aperture |
-| aperture (`var zs=`) | `zs(a,b,verso,cerniera)` porta, `on(a,b,davanzale,top)` finestra, `Cr(a,b)` porta-finestra, `wr(a,b,lato)` scorrevole a scomparsa, `$_(a,b,top)` varco |
+| aperture (`var zs=`) | `zs(a,b,verso,cerniera)` porta, `on(a,b,davanzale,top)` finestra, `Cr(a,b)` porta-finestra, `wr(a,b,lato)` scorrevole a scomparsa, `$_(a,b,top)` varco; altezza diversa da 2.2 con `{...zs(a,b),top:h}` |
 | `sn(x1,z1,x2,z2,mat,uv)` | pavimento (registra `interiorFloors`) |
 | `qe(x1,z1,x2,z2,y \| (x,z)=>y)` | quota calpestabile per camminata/scale |
 | `ve(x1,z1,x2,z2,y1,y2)` | striscia LED (emissiva, senza ombre) |
@@ -98,10 +98,12 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 
 | Ancoraggio | Zona |
 |---|---|
-| `K_();` | rampa carrabile esterna verso il garage |
+| `buildEastGarden();K_();` | giardino est (subito prima del flush `K_()`), poi rampa carrabile esterna verso il garage |
 | `var Nr=` → `Ar("garage")` | **Garage e taverna**: pavimenti, muri, scaffali, porta garage, tavernetta, lavanderia, dispensa, bagno ospiti |
 | `Ar("stairs")` | **Scale**: 6 gradini a sbalzo in salita (`stairGres`), 4 in discesa verso il garage, montanti, parapetto, `buildZenGarden()` |
-| `function buildZenGarden(` | giardino zen nel sottoscala |
+| `function buildZenGarden(` | giardino zen nel sottoscala, con bonsai |
+| `function buildFrontDoor(` / `function updateFrontDoor(` | portone a bilico con portale (chiamato subito dopo il muro d'ingresso), apertura animata e collisione aggiornata |
+| `function buildEastGarden(` / `function updateEastGarden(` | giardino est: sentiero, braciere animato, poltrone, acero, lavanda, graminacee |
 | `Ar("ground");N(-.1,7.85` | **Zona giorno**: solai, pavimenti, muri esterni, terrazzo coperto |
 | `function addSkirting(` | battiscopa scuri con LED radente (chiamate subito dopo) |
 | `function addLedCove(` | controsoffitti LED cucina/ingresso |
@@ -109,7 +111,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `var tvGresMap` | parete TV in gres con LED, divano, tavolino, tavolo da pranzo |
 | `var sx=` | parete a listelli con anta animata tra ingresso e cucina |
 | `Ds=(` | parete in noce d'ingresso con specchio (riflesso CubeCamera) |
-| `Ar("night")` | **Zona notte**: camere, bagni, cabina armadio, studio, balcone |
+| `Ar("night")` | **Zona notte**: camere, bagni, cabina armadio, studio, balcone; porte a tutta altezza con `{...zs(...),top:_e}` |
 | `buildPerimeterWalls();` | fine geometria |
 
 ## Luci, logica e interfaccia
@@ -130,4 +132,4 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `var Ln=` / `function lx(` / `function Iu(` | minimappa |
 | `var ux=new Set` | nomi delle aree esterne |
 | `function ha(` | modalità giorno/notte (tasto N) |
-| `function ju(` | ciclo di animazione |
+| `function ju(` | ciclo di animazione (chiama `updateFrontDoor`, `updateEastGarden`) |
