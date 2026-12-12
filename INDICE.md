@@ -31,7 +31,7 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
 | API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `buildEastGarden`, `buildBoucleSofa`, `buildDalmatian`, `buildToddler`, `buildDogBed`, `buildDiningTable`, `getSeatMats`, `buildDiningChair`, `buildIslandStool`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `drawPlaster`, `setWallTone`, `buildEastGarden`, `buildBoucleSofa`, `buildDalmatian`, `buildToddler`, `buildDogBed`, `buildDiningTable`, `getSeatMats`, `buildDiningChair`, `buildIslandStool`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -49,6 +49,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `S={wall:` / `Object.assign(S,{` | materiali interni `S.*` (legni, tessuti, metallo, `S.led`, `S.oak`, `S.slatBack`, ...) |
 | `var gresTones=` / `function drawGres(` / `S.floorAll=` | palette gres (`dark`, `light`, `brown`) e gres 160×320 per pavimenti (`uvUnit` 3.2), `S.terrace`, `gresPlainMap` |
 | `var gresFloorMats=` / `function setFloorTone(` | pavimento chiaro/scuro: `sn` e `stairGres` registrano i materiali gres, le texture chiare sono create al primo uso (pulsante `#floorBtn`, tasto P) |
+| `var plasterTones=` / `function setWallTone(` | muri chiari/sabbia: `drawPlaster` disegna l'intonaco di `S.wall` (unico materiale condiviso dei muri interni) con la palette `sand` o `light`; la texture chiara è creata al primo uso (pulsante `#wallBtn`, tasto M) |
 | `S.wall=` | intonaco spatolato sabbia (`uvUnit` 1.6) |
 | `S.darkOak=` | altri materiali: `darkOak`, `taupe`, `darkStone`, `walnut`, `burgundy`, `copper`, `vitrine` |
 | `ct={wall:` | materiali del sito esterno (asfalto, marciapiede, pavimentazione, luci, alberi) |
@@ -138,5 +139,5 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function Kl(` | collisioni |
 | `var Ln=` / `function lx(` / `function Iu(` | minimappa |
 | `var ux=new Set` | nomi delle aree esterne |
-| `function ha(` | modalità giorno/notte (tasto N); subito dopo i listener di `#floorBtn` e del tasto P |
+| `function ha(` | modalità giorno/notte (tasto N); subito dopo i listener di `#floorBtn`/tasto P e `#wallBtn`/tasto M |
 | `function ju(` | ciclo di animazione (chiama `updateFrontDoor`, `updateEastGarden`) |
