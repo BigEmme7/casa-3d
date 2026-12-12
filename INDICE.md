@@ -31,7 +31,7 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
 | API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `buildEastGarden`, `buildDalmatian`, `buildDogBed`, `buildDiningTable`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `buildEastGarden`, `buildDalmatian`, `buildDogBed`, `buildDiningTable`, `getSeatMats`, `buildDiningChair`, `buildIslandStool`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -110,8 +110,9 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function addSkirting(` | battiscopa scuri con LED radente (chiamate subito dopo) |
 | `function addLedCove(` | controsoffitti LED cucina/ingresso |
 | `var pendantMetal` | lampadario a sospensione cucina (`kitchenPendantGlow`) |
-| `var tvGresMap` | parete TV in gres con LED, divano, tavolino, tavolo da pranzo; dopo i pouf `buildDalmatian(...)` e `buildDogBed(...)`, poi `buildDiningTable(...)` |
+| `var tvGresMap` | parete TV in gres con LED, divano, tavolino, tavolo da pranzo; dopo i pouf `buildDalmatian(...)` e `buildDogBed(...)`, poi `buildDiningTable(...)` e le sedie `buildDiningChair(x,z,gradi)`; gli sgabelli dell'isola sono `buildIslandStool(3.74,z,90)` |
 | `function buildDiningTable(` | tavolo da pranzo: piano sottile in gres `S.darkStone` (come il top dell'isola) con angoli arrotondati, telaio in bronzo, base ovale scanalata in bronzo |
+| `function getSeatMats(` | sedute: materiali bouclé (avorio/grigio) e bronzo in cache, helper `cushionGeo`, `shellGeo`, `seatRod`; poi `buildDiningChair(x,z,gradi)` (sedia pranzo con anello in bronzo) e `buildIslandStool(x,z,gradi)` (sgabello isola con poggiapiedi); fronte locale −z |
 | `function buildDalmatian(` / `function buildDogBed(` | dalmata sdraiato sul divano (`dalmatianCoat`, mantello a macchie) e cuccia con ciotola davanti alla consolle TV |
 | `var sx=` | parete a listelli con anta animata tra ingresso e cucina |
 | `Ds=(` | parete in noce d'ingresso con specchio (riflesso CubeCamera) |
