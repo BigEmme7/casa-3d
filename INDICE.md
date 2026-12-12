@@ -31,7 +31,7 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
 | API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEastGarden`, `buildDalmatian`, `buildDogBed`, `buildDiningTable`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `buildEastGarden`, `buildDalmatian`, `buildDogBed`, `buildDiningTable`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -47,7 +47,8 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function Bn(` | `Bn(w,h,draw,repX,repY)` texture da canvas |
 | `j=(i,t={})=>` (dentro `S={wall:`) | `j(colore, opzioni)` → MeshStandardMaterial; `Zi(c1,c2,n)` texture a scacchi |
 | `S={wall:` / `Object.assign(S,{` | materiali interni `S.*` (legni, tessuti, metallo, `S.led`, `S.oak`, `S.slatBack`, ...) |
-| `function drawGres(` / `S.floorAll=` | gres scuro 160×320 per pavimenti (`uvUnit` 3.2), `S.terrace`, `gresPlainMap` |
+| `var gresTones=` / `function drawGres(` / `S.floorAll=` | palette gres (`dark`, `light`, `brown`) e gres 160×320 per pavimenti (`uvUnit` 3.2), `S.terrace`, `gresPlainMap` |
+| `var gresFloorMats=` / `function setFloorTone(` | pavimento chiaro/scuro: `sn` e `stairGres` registrano i materiali gres, le texture chiare sono create al primo uso (pulsante `#floorBtn`, tasto P) |
 | `S.wall=` | intonaco spatolato sabbia (`uvUnit` 1.6) |
 | `S.darkOak=` | altri materiali: `darkOak`, `taupe`, `darkStone`, `walnut`, `burgundy`, `copper`, `vitrine` |
 | `ct={wall:` | materiali del sito esterno (asfalto, marciapiede, pavimentazione, luci, alberi) |
@@ -103,6 +104,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `Ar("stairs")` | **Scale**: 6 gradini a sbalzo in salita (`stairGres`), 4 in discesa verso il garage, montanti, parapetto, `buildZenGarden()` |
 | `function buildZenGarden(` | giardino zen nel sottoscala, con bonsai |
 | `function buildFrontDoor(` / `function updateFrontDoor(` | portone a bilico con portale (chiamato subito dopo il muro d'ingresso), apertura animata e collisione aggiornata |
+| `function buildEntranceCanopy(` | pensilina a L rovesciata in gres marrone sopra l'ingresso (chiamata dopo `buildFrontDoor()`), lama a terra sul lato sud con collisione, LED e faretti |
 | `function buildEastGarden(` / `function updateEastGarden(` | giardino est: sentiero, braciere animato, poltrone, acero, lavanda, graminacee |
 | `Ar("ground");N(-.1,7.85` | **Zona giorno**: solai, pavimenti, muri esterni, terrazzo coperto |
 | `function addSkirting(` | battiscopa scuri con LED radente (chiamate subito dopo) |
@@ -134,5 +136,5 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function Kl(` | collisioni |
 | `var Ln=` / `function lx(` / `function Iu(` | minimappa |
 | `var ux=new Set` | nomi delle aree esterne |
-| `function ha(` | modalità giorno/notte (tasto N) |
+| `function ha(` | modalità giorno/notte (tasto N); subito dopo i listener di `#floorBtn` e del tasto P |
 | `function ju(` | ciclo di animazione (chiama `updateFrontDoor`, `updateEastGarden`) |
