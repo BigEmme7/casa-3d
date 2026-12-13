@@ -31,7 +31,7 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
 | API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `drawPlaster`, `setWallTone`, `buildEastGarden`, `buildBoucleSofa`, `buildDalmatian`, `buildToddler`, `buildDogBed`, `buildDiningTable`, `getSeatMats`, `buildDiningChair`, `buildIslandStool`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `drawPlaster`, `setWallTone`, `buildEastGarden`, `buildBoucleSofa`, `buildDalmatian`, `buildToddler`, `buildDogBed`, `buildMultistrada`, `buildDiningTable`, `getSeatMats`, `buildDiningChair`, `buildIslandStool`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -101,7 +101,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | Ancoraggio | Zona |
 |---|---|
 | `buildEastGarden();K_();` | giardino est (subito prima del flush `K_()`), poi rampa carrabile esterna verso il garage |
-| `var Nr=` → `Ar("garage")` | **Garage e taverna**: pavimenti, muri, scaffali, porta garage, tavernetta, lavanderia, dispensa, bagno ospiti; il muro nord del garage è arretrato sotto il balcone nord a sbalzo (muro, pavimento, banco da lavoro, rivestimento `Gs(ji,...)` e pavimentazione del parcheggio `oc` vanno modificati insieme) |
+| `var Nr=` → `Ar("garage")` | **Garage e taverna**: pavimenti, muri, scaffali, moto (`buildMultistrada`), porta garage, tavernetta, lavanderia, dispensa, bagno ospiti; il muro nord del garage è arretrato sotto il balcone nord a sbalzo (muro, pavimento, banco da lavoro, rivestimento `Gs(ji,...)` e pavimentazione del parcheggio `oc` vanno modificati insieme) |
 | `Ar("stairs")` | **Scale**: 6 gradini a sbalzo in salita (`stairGres`), 4 in discesa verso il garage, montanti, parapetto, `buildZenGarden()` |
 | `function buildZenGarden(` | giardino zen nel sottoscala, con bonsai |
 | `function buildFrontDoor(` / `function updateFrontDoor(` | portone a bilico con portale (chiamato subito dopo il muro d'ingresso), apertura animata e collisione aggiornata |
@@ -116,6 +116,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function getSeatMats(` | sedute: materiali bouclé (avorio/grigio) e bronzo in cache, helper `cushionGeo`, `shellGeo`, `seatRod`; poi `buildDiningChair(x,z,gradi)` (sedia pranzo con anello in bronzo) e `buildIslandStool(x,z,gradi)` (sgabello isola con poggiapiedi); fronte locale −z |
 | `function roundSlabGeo(` / `function seatTube(` / `function buildBoucleSofa(` | lastra arrotondata da poligono in pianta, tubo piegato con curve raccordate; divano angolare in bouclé grigio (stile sedie) con tubo e gambe in bronzo e cuscini in velluto cammello |
 | `function buildDalmatian(` / `function buildToddler(` / `function buildDogBed(` | dalmata seduto sul divano (macchie generate nella funzione), bambina seduta accanto (maglia a raglan con texture, jeans, capelli ricci) e cuccia con ciotola davanti alla consolle TV; fronte locale −z, `y` = piano della seduta |
+| `function buildMultistrada(` | Ducati Multistrada V2S rossa e nera nel garage accanto all'auto (chiamata `buildMultistrada(2.6,6.2,0)` dopo i bidoni `fe(.27,6.9,1.5,7.5);`): borse laterali, bauletto, parabrezza, inclinata sul cavalletto laterale con lo sterzo girato (gruppo `steer` attorno all'asse di sterzo inclinato); fronte locale +x, sinistra −z |
 | `var sx=` | parete a listelli con anta animata tra ingresso e cucina |
 | `Ds=(` | parete in noce d'ingresso con specchio (riflesso CubeCamera) |
 | `Ar("night")` | **Zona notte**: camere, bagni, cabina armadio, studio, balcone; porte a tutta altezza con `{...zs(...),top:_e}`; il varco camera 2 / cabina armadio chiama `buildWardrobeMirror(...)` |
