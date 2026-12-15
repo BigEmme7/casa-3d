@@ -141,5 +141,5 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function Kl(` | collisioni |
 | `var Ln=` / `function lx(` / `function Iu(` | minimappa |
 | `var ux=new Set` | nomi delle aree esterne |
-| `function ha(` | modalità giorno/notte (tasto N); subito dopo i listener di `#floorBtn`/tasto P e `#wallBtn`/tasto M e `#xmasBtn`/tasto X (addobbi natalizi) |
+| `function ha(` | modalità giorno/notte (tasto N); subito dopo i listener di `#floorBtn`/tasto P e `#wallBtn`/tasto M e `#xmasBtn`/tasto X (addobbi natalizi); poi `setOptMenu(` per il menu a tendina `#optMenu` (pulsante `#optBtn`, pannello `#optPanel` con `#roofBtn`/`#floorBtn`/`#wallBtn`/`#xmasBtn`; si chiude con un clic fuori o con Esc) |
 | `function ju(` | ciclo di animazione (chiama `updateFrontDoor`, `updateEastGarden`, `updateChristmas`) |

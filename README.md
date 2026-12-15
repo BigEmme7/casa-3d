@@ -19,6 +19,8 @@ In tutta la casa (zona giorno, zona notte, taverna e gradini delle scale) il pav
 
 In modalità camminata, la barra semitrasparente **Visuale** regola il campo visivo (40–110°), da vicino a grandangolo, senza spostare la telecamera. Su desktop funziona anche la rotella del mouse (indietro per ampliare la vista). Su telefono il trascinamento resta dedicato alla direzione dello sguardo: il pinch non modifica più la visuale in camminata. Il campo visivo scelto viene mantenuto tornando dalla vista dall'alto, che conserva i suoi comandi di zoom.
 
+In alto a sinistra restano sempre visibili solo il pulsante **Notte/Giorno** e il menu a tendina **☰ Opzioni**, che raccoglie i comandi Mostra/Nascondi tetto, Pavimento chiaro/scuro, Muri chiari/sabbia e Addobbi natalizi. Il menu si chiude cliccando di nuovo su Opzioni, cliccando fuori o premendo Esc; i tasti rapidi T, P, M e X funzionano anche a menu chiuso. In alto a destra resta il pulsante **Cammina/Vista dall'alto**.
+
 Due piccoli pulsanti circolari con un occhio, **Visuale** e **Mappa**, permettono di nascondere o mostrare separatamente la barra grandangolo e la minimappa. L'occhio barrato indica un elemento nascosto. Le scelte vengono mantenute passando da una modalità all'altra, senza cambiare il campo visivo; il comando della barra è disponibile solo in camminata.
 
 Per ottenere il sorgente in chiaro `casa3d.html` (escluso da git):
