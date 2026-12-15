@@ -29,9 +29,9 @@ npx --yes prettier@3 --parser babel /tmp/app.js > /tmp/app.pretty.js
 | HTML UI (overlay, pulsanti, joystick, minimappa, barra Visuale, occhi) | righe ~31–43 | `<div id="overlay"` |
 | Three.js minificato (non toccare) | riga 44 → metà riga ~3725 | `<script type="module">` |
 | **Codice dell'app** | da metà riga ~3725 a fine script | `var mx=rf(` |
-| API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
+| API di debug `window.__casa` (player, setMode, setLayers, setNight, setRoof, setChristmas, collides, floorAt, roomAt, camera, orbit, solids) | fine script | `window.__casa` |
 
-Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `drawPlaster`, `setWallTone`, `buildEastGarden`, `buildBoucleSofa`, `buildDalmatian`, `buildToddler`, `buildDogBed`, `buildMultistrada`, `buildDiningTable`, `getSeatMats`, `buildDiningChair`, `buildIslandStool`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
+Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le funzioni aggiunte a mano (`drawGres`, `worldUv`, `wallBoxes`, `buildZenGarden`, `buildFrontDoor`, `buildEntranceCanopy`, `setFloorTone`, `drawPlaster`, `setWallTone`, `buildEastGarden`, `buildBoucleSofa`, `buildDalmatian`, `buildToddler`, `buildDogBed`, `buildMultistrada`, `buildChristmas`, `setChristmas`, `updateChristmas`, `buildDiningTable`, `getSeatMats`, `buildDiningChair`, `buildIslandStool`, `buildWardrobeMirror`, `addSkirting`, `addLedCove`, `updateEyeButton`, `setWalkFov`, ...) sono invece leggibili, una per riga.
 
 ## Convenzioni geometriche
 
@@ -117,6 +117,7 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function roundSlabGeo(` / `function seatTube(` / `function buildBoucleSofa(` | lastra arrotondata da poligono in pianta, tubo piegato con curve raccordate; divano angolare in bouclé grigio (stile sedie) con tubo e gambe in bronzo e cuscini in velluto cammello |
 | `function buildDalmatian(` / `function buildToddler(` / `function buildDogBed(` | dalmata seduto sul divano (macchie generate nella funzione), bambina seduta accanto (maglia a raglan con texture, jeans, capelli ricci) e cuccia con ciotola davanti alla consolle TV; fronte locale −z, `y` = piano della seduta |
 | `function buildMultistrada(` | Ducati Multistrada V2S rossa e nera nel garage accanto all'auto (chiamata `buildMultistrada(2.6,6.2,0)` dopo i bidoni `fe(.27,6.9,1.5,7.5);`): borse laterali, bauletto, parabrezza, inclinata sul cavalletto laterale con lo sterzo girato (gruppo `steer` attorno all'asse di sterzo inclinato); fronte locale +x, sinistra −z |
+| `var xmas;` / `function buildChristmas(` / `setChristmas(` / `updateChristmas(` | addobbi natalizi (subito dopo `buildDogBed`, chiamata `buildChristmas();` dopo `buildDiningChair(8.95,11.7,90);`): albero in soggiorno a (9.2, 12.8) con regali, centrotavola con candele, ghirlanda sulla pensilina, lucine su pensilina e terrazzo; `setChristmas(on)` mostra/nasconde il gruppo, nasconde la pianta `Ki(9.45,12.95,1.1)`, attiva il solido di collisione e la PointLight (fuori dal gruppo, solo intensità). Pulsante `#xmasBtn`/tasto X, spento di default |
 | `var sx=` | parete a listelli con anta animata tra ingresso e cucina |
 | `Ds=(` | parete in noce d'ingresso con specchio (riflesso CubeCamera) |
 | `Ar("night")` | **Zona notte**: camere, bagni, cabina armadio, studio, balcone; porte a tutta altezza con `{...zs(...),top:_e}`; il varco camera 2 / cabina armadio chiama `buildWardrobeMirror(...)` |
@@ -140,5 +141,5 @@ Le righe lunghissime ~3725 e ~3815 contengono gran parte dell'app minificata; le
 | `function Kl(` | collisioni |
 | `var Ln=` / `function lx(` / `function Iu(` | minimappa |
 | `var ux=new Set` | nomi delle aree esterne |
-| `function ha(` | modalità giorno/notte (tasto N); subito dopo i listener di `#floorBtn`/tasto P e `#wallBtn`/tasto M |
-| `function ju(` | ciclo di animazione (chiama `updateFrontDoor`, `updateEastGarden`) |
+| `function ha(` | modalità giorno/notte (tasto N); subito dopo i listener di `#floorBtn`/tasto P e `#wallBtn`/tasto M e `#xmasBtn`/tasto X (addobbi natalizi) |
+| `function ju(` | ciclo di animazione (chiama `updateFrontDoor`, `updateEastGarden`, `updateChristmas`) |
